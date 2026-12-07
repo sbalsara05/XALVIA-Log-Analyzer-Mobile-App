@@ -5,7 +5,10 @@
   "description": "UI-free mobile service layer for the XALVIA Log Analyzer",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "tsc --target ES2022 --module commonjs --moduleResolution node --lib ES2022,DOM --strict --skipLibCheck --outDir .build src/api/http.ts src/api/gateway.ts src/services/cloud.ts src/storage/binary.ts src/device/transport.ts && node --test tests/*.test.cjs",
+    "build:test": "rm -rf .build && tsc -p tsconfig.test.json",
+    "test": "npm run build:test && node --test tests/*.test.cjs",
+    "test:coverage": "npm run build:test && node --test --experimental-test-coverage --test-coverage-include='.build/**' tests/*.test.cjs",
+    "test:smoke": "npm run build:test && node --env-file-if-exists=.env.smoke --test tests/smoke/*.smoke.cjs",
     "format": "prettier --write src tests package.json tsconfig.json .prettierrc.json",
     "format:check": "prettier --check src tests package.json tsconfig.json .prettierrc.json"
   },
