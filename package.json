@@ -1,0 +1,23 @@
+{
+  "name": "xaliva-mobile-services",
+  "version": "0.1.0",
+  "private": true,
+  "description": "UI-free mobile service layer for the XALVIA Log Analyzer",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build:test": "rm -rf .build && tsc -p tsconfig.test.json",
+    "test": "npm run build:test && node --test tests/*.test.cjs",
+    "test:coverage": "npm run build:test && node --test --experimental-test-coverage --test-coverage-include='.build/**' tests/*.test.cjs",
+    "test:smoke": "npm run build:test && node --env-file-if-exists=.env.smoke --test tests/smoke/*.smoke.cjs",
+    "format": "prettier --write src tests package.json tsconfig.json .prettierrc.json",
+    "format:check": "prettier --check src tests package.json tsconfig.json .prettierrc.json"
+  },
+  "dependencies": {
+    "firebase": "^12.0.0",
+    "@react-native-async-storage/async-storage": "^2.2.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "prettier": "^3.10.2"
+  }
+}
